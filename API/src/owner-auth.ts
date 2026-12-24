@@ -69,7 +69,8 @@ export class OwnerAuth {
     const response = await this.fetchFn(
       `${stripSlash(this.config.PERKOS_API_URL)}/auth/nonce?address=${encodeURIComponent(address.toLowerCase())}`,
       {
-        headers: { accept: "application/json" },
+        // The message names this site, so the wallet can compare it with the page.
+        headers: { accept: "application/json", origin: this.config.APP_ORIGIN },
         signal: AbortSignal.timeout(15_000),
       },
     );

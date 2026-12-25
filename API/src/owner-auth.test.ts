@@ -20,7 +20,7 @@ describe("owner authentication", () => {
         expiresAt: now + 300_000,
       }),
     );
-    const auth = new OwnerAuth(config(), { fetchFn, now: () => now });
+    const auth = new OwnerAuth({ ...config(), APP_ORIGIN: "https://eqlty.perkos.xyz" }, { fetchFn, now: () => now });
 
     await expect(auth.challenge(address)).resolves.toEqual({
       nonce: "nonce-1",
@@ -30,6 +30,7 @@ describe("owner authentication", () => {
     expect(String(fetchFn.mock.calls[0]?.[0])).toContain(
       `/auth/nonce?address=${address}`,
     );
+    expect(new Headers(fetchFn.mock.calls[0]?.[1]?.headers).get("origin")).toBe("https://eqlty.perkos.xyz");
   });
 
   it("creates encrypted owner and infrastructure sessions", async () => {

@@ -100,6 +100,7 @@ export class PurchaseHistoryService {
     const client = createPublicClient({
       chain,
       transport: http(rpcUrl),
+      ccipRead: false, // every answer comes from this node
     });
     if ((await client.getChainId()) !== 4663) {
       throw new Error("History RPC is not Robinhood Chain");

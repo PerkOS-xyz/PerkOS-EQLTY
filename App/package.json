@@ -13,7 +13,7 @@
   "dependencies": {
     "@dynamic-labs/ethereum": "4.95.1",
     "@dynamic-labs/sdk-react-core": "4.95.1",
-    "next": "16.2.12",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "viem": "2.55.10"
